@@ -1,0 +1,58 @@
+[
+  {
+    "firstName": "Emily",
+    "lastName": "Johnson",
+    "email": "emily.j@example.com",
+    "dateOfBirth": "1990/5/15 ",
+    "preferences":{
+        "theme": "dark",
+        "language": "en-US",
+        "notifications": true,
+        "subscription": true
+    },
+    "address": {
+        "street": "456 Oak Avenue",
+        "city": "Portland",
+        "state": "Oregon",
+        "zipCode": "97201"
+    }
+  },
+
+  {
+    "firstName": "Miguel",
+    "lastName": "García",
+    "email": "miguel.g@example.com",
+    "dateOfBirth": "1985/11/30  ",
+    "preferences":{
+      "theme": "light",
+      "language": "es-ES",
+      "notifications": false,
+      "subscription": false
+    },
+    "address": {
+      "street": "789 Calle Principal",
+      "city": "Barcelona",
+      "state": "Catalonia",
+      "zipCode": "08001"
+    }
+  },
+
+  {
+    "firstName": "Yuki",
+    "lastName": "Tanaka",
+    "email": "yuki.t@example.com",
+    "dateOfBirth": "1998/3/22  ",
+    "preferences":{
+      "theme": "system",
+      "language": "ja-JP",
+      "notifications": true,
+      "subscription": true
+    },
+    "address": {
+      "street": "123 Sakura Street",
+      "city": "Tokyo",
+      "state": "Kanto",
+      "zipCode": "100-0001"
+    }
+  }
+]

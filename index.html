@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON</title>
+</head>
+<body>
+<div id="first">
+    <h1>First user profile</h1>
+    <ul>
+        <li class="firstName">firstName:</li>
+        <li class="lastName">lastName:</li>
+        <li class="email">email:</li>
+        <li class="dateOfBirth">dateOfBirth:</li>
+        <li class="user-preferences">user preferences:
+            <ul>
+                <li class="theme">theme:</li>
+                <li class="language">language:</li>
+                <li class="notifications">notifications:</li>
+                <li class="subscription">subscription:</li>
+            </ul>
+        </li>
+        <li class="address">address:
+            <ul>
+                <li class="street">street:</li>
+                <li class="city">city</li>
+                <li class="state">state</li>
+                <li class="zipCode">zipCode</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div id="second">
+    <h1>Second user profile</h1>
+    <ul>
+        <li class="firstName">firstName:</li>
+        <li class="lastName">lastName:</li>
+        <li class="email">email:</li>
+        <li class="dateOfBirth">dateOfBirth:</li>
+        <li class="user-preferences">user preferences:
+            <ul>
+                <li class="theme">theme:</li>
+                <li class="language">language:</li>
+                <li class="notifications">notifications:</li>
+                <li class="subscription">subscription:</li>
+            </ul>
+        </li>
+        <li class="address">address:
+            <ul>
+                <li class="street">street:</li>
+                <li class="city">city</li>
+                <li class="state">state</li>
+                <li class="zipCode">zipCode</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div id="third">
+    <h1>Third user profile</h1>
+    <ul>
+        <li class="firstName">firstName:</li>
+        <li class="lastName">lastName:</li>
+        <li class="email">email:</li>
+        <li class="dateOfBirth">dateOfBirth:</li>
+        <li class="user-preferences">user preferences:
+            <ul>
+                <li class="theme">theme:</li>
+                <li class="language">language:</li>
+                <li class="notifications">notifications:</li>
+                <li class="subscription">subscription:</li>
+            </ul>
+        </li>
+        <li class="address">address:
+            <ul>
+                <li class="street">street:</li>
+                <li class="city">city</li>
+                <li class="state">state</li>
+                <li class="zipCode">zipCode</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<script>
+    fetch('userProfiles.json')
+        .then(response => {
+            if (!response.ok)
+                throw new Error('Fetch error: ' + response.status)
+            else
+                return response.json();
+        })
+        .then(json => {
+            //let profiles = JSON.parse(json);不需要
+            //response.json() 是 “一步到位” 的方法，已经帮你完成了从 JSON 字符串到 JavaScript 对象的转换，不需要再手动调用 JSON.parse()
+            output('first', json[0]);
+            output('second', json[1]);
+            output('third', json[2]);
+
+        })
+        .catch(err => console.error('Fetch error: ' + err.message));
+
+    function output(profileId, userData) {
+        const profileElement = document.getElementById(profileId);
+
+        profileElement.querySelector('.firstName').textContent += ` ${userData.firstName}`;
+        profileElement.querySelector('.lastName').textContent += ` ${userData.lastName}`;
+        profileElement.querySelector('.email').textContent += ` ${userData.email}`;
+        profileElement.querySelector('.dateOfBirth').textContent += ` ${userData.dateOfBirth}`;
+
+        // preferences
+        profileElement.querySelector('.theme').textContent += ` ${userData.preferences.theme}`;
+        profileElement.querySelector('.language').textContent += ` ${userData.preferences.language}`;
+        profileElement.querySelector('.notifications').textContent += ` ${userData.preferences.notifications}`;
+        profileElement.querySelector('.subscription').textContent += ` ${userData.preferences.subscription}`;
+
+        // address
+        profileElement.querySelector('.street').textContent += ` ${userData.address.street}`;
+        profileElement.querySelector('.city').textContent += `: ${userData.address.city }`;
+        profileElement.querySelector('.state').textContent += `: ${userData.address.state }`;
+        profileElement.querySelector('.zipCode').textContent += `: ${userData.address.zipCode }`;
+    }
+</script>
+</body>
+</html>
